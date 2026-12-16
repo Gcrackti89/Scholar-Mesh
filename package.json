@@ -1,0 +1,37 @@
+{
+  "name": "scholarmesh",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @scholarmesh/main-site dev",
+    "dev:api": "pnpm --filter @scholarmesh/api dev",
+    "dev:peer": "pnpm --filter @scholarmesh/peer-demo dev",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "pnpm -r --if-present lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "validate:network": "node .agentic-web-reference/skills/agentify-website/scripts/build_network.mjs apps/main-site/public/scholarmesh.hocon --manifest apps/main-site/public/agent-manifest.json --check && node .agentic-web-reference/skills/agentify-website/scripts/build_network.mjs apps/peer-demo/public/provider_scholarships.hocon --manifest apps/peer-demo/public/agent-manifest.json --check",
+    "db:generate": "drizzle-kit generate --config apps/api/drizzle.config.ts",
+    "db:migrate": "wrangler d1 migrations apply scholarmesh --local --config apps/api/wrangler.toml",
+    "db:seed": "wrangler d1 execute scholarmesh --local --file apps/api/migrations/0001_seed.sql --config apps/api/wrangler.toml"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "@types/node": "^24.10.0",
+    "eslint": "^9.39.0",
+    "prettier": "^3.7.4",
+    "prettier-plugin-tailwindcss": "^0.7.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vitest": "^4.0.15",
+    "@vitest/coverage-v8": "^4.0.15"
+  }
+}

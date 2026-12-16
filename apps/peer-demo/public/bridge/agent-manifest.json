@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "provider_scholarships"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

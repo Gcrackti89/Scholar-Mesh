@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "scholarmesh"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

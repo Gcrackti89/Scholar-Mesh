@@ -1,0 +1,32 @@
+[
+  {
+    "id": "provider-demo-01",
+    "title": "DEMO Provider Example 01 · AI Research",
+    "destination_country": "Finland (fictional)",
+    "degree_levels": ["masters"],
+    "academic_fields": ["Artificial intelligence"],
+    "funding": "Unknown",
+    "deadline": null,
+    "demo_fixture": true
+  },
+  {
+    "id": "provider-demo-02",
+    "title": "DEMO Provider Example 02 · Data Systems",
+    "destination_country": "Germany (fictional)",
+    "degree_levels": ["phd"],
+    "academic_fields": ["Data science"],
+    "funding": "Unknown",
+    "deadline": null,
+    "demo_fixture": true
+  },
+  {
+    "id": "provider-demo-03",
+    "title": "DEMO Provider Example 03 · Robotics",
+    "destination_country": "Sweden (fictional)",
+    "degree_levels": ["masters"],
+    "academic_fields": ["Robotics"],
+    "funding": "Unknown",
+    "deadline": null,
+    "demo_fixture": true
+  }
+]

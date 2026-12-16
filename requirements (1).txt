@@ -1,0 +1,989 @@
+# ScholarMesh — Complete Project Requirements
+# Version: 1.0
+# Prepared: 2026-12-16
+#
+# IMPORTANT:
+# This file is the complete project requirements specification for the
+# ScholarMesh Node.js/TypeScript monorepo. It is NOT a Python pip requirements
+# file. Do NOT run: pip install -r requirements.txt
+# Install JavaScript dependencies with pnpm after generating/confirming the
+# workspace package.json files. The exact compatible package versions must be
+# resolved against the current official documentation and committed in
+# pnpm-lock.yaml. Do not guess or invent Open Agentic Web package names.
+
+===============================================================================
+1. PROJECT IDENTITY AND DELIVERY GOAL
+===============================================================================
+
+Project name: ScholarMesh
+Product: An Open Multi-Agent Network for Global Education Opportunities
+Tagline: Find opportunities. Verify requirements. Connect with education agents.
+Primary users: International undergraduate and postgraduate students, initially
+               focused on MSc and PhD scholarship discovery and applications.
+Developer model: Solo developer; maintainable, modular, production-oriented code.
+
+The finished product must be a real, usable, responsive scholarship platform
+and an interoperable browser-native agent network. A scholarship chatbot or a
+mock dashboard alone does NOT satisfy the project requirements.
+
+Primary user outcomes:
+- Search and filter source-backed scholarship opportunities.
+- Build and store a student profile locally by default.
+- Assess eligibility against published criteria using deterministic rules.
+- Compare tuition coverage, stipends and other funding transparently.
+- Inspect official sources, supporting evidence and verification dates.
+- Build a deadline-aware application checklist and plan.
+- Ask a multi-agent assistant to coordinate the above workflows.
+- Discover and, only after explicit consent, invoke external education-agent
+  networks hosted on a different website origin.
+- Control the LLM provider/model/API key through BYOK settings.
+- Inspect a safe execution trace without exposing secrets or private data.
+
+Do not claim a real university partnership. The included peer provider is a
+self-hosted interoperability demo and must be labelled DEMO DATA.
+
+===============================================================================
+2. REQUIRED LOCAL DEVELOPMENT ENVIRONMENT
+===============================================================================
+
+Required software:
+- Windows 10/11, macOS or Linux.
+- Node.js 22.13 or newer; use an actively supported LTS release.
+- npm (ships with Node.js) for bootstrapping pnpm only.
+- pnpm 12.x (or a newer stable compatible release) for the monorepo.
+- Git.
+- Git Bash or WSL on Windows because the upstream Agentify skill uses
+  POSIX-compatible shell commands.
+- VS Code or Google Antigravity.
+- Chrome or Chromium for browser testing.
+- A Cloudflare account for public Pages, Workers and D1 deployment.
+- A GitHub repository for source control and GitHub Actions.
+
+Required shell checks:
+  node --version
+  npm --version
+  pnpm --version
+  git --version
+
+Suggested Windows bootstrap (run in PowerShell):
+  npm install --global pnpm@12
+  pnpm --version
+
+Use a currently supported Node LTS release. Do not use an Alpha, nightly or EOL
+Node release for production. The upstream Agentify skill's stated baseline is
+Node.js 22+; confirm compatibility before raising or lowering that baseline.
+
+Python is NOT a required runtime for the specified architecture. Do not add a
+Python service or Python packages unless a separately documented requirement
+proves they are necessary.
+
+===============================================================================
+3. MONOREPO AND WORKSPACE REQUIREMENTS
+===============================================================================
+
+Use pnpm workspaces and strict TypeScript. Required top-level layout:
+
+scholarmesh/
+  README.md
+  LICENSE
+  SECURITY.md
+  CONTRIBUTING.md
+  PRIVACY.md
+  .gitignore
+  .npmrc
+  .nvmrc
+  .env.example
+  package.json
+  pnpm-workspace.yaml
+  pnpm-lock.yaml
+  tsconfig.base.json
+  eslint.config.js (or the current supported ESLint flat config)
+  prettier.config.js (or equivalent)
+  apps/
+    main-site/
+    peer-demo/
+    api/
+  packages/
+    domain/
+    schemas/
+    eligibility-engine/
+    funding-engine/
+    source-registry/
+    shared-config/
+  scripts/
+  docs/
+  tests/
+
+Required architecture documents:
+- docs/ARCHITECTURE.md
+- docs/SPEC-COMPLIANCE.md
+- docs/AGENT-DESIGN.md
+- docs/API.md
+- docs/DATA-GOVERNANCE.md
+- docs/SECURITY-THREAT-MODEL.md
+- docs/PEER-INTEGRATION.md
+- docs/DEPLOYMENT.md
+- docs/TESTING.md
+
+The actual folder names may be adjusted if the official upstream skill requires
+it, but all responsibilities and deployable applications must remain present.
+
+===============================================================================
+4. REQUIRED JAVASCRIPT / TYPESCRIPT DEPENDENCIES
+===============================================================================
+
+Resolve compatible current stable versions when implementing. Use package.json
+and pnpm-lock.yaml as the authoritative install manifests. Do not blindly pin
+old tutorial versions. Avoid wildcard versions in the committed lockfile.
+
+4.1 Root development and quality tooling
+Required packages/capabilities:
+- typescript
+- @types/node
+- tsx (for TypeScript utility scripts, if needed)
+- eslint
+- typescript-eslint
+- eslint-plugin-react-hooks
+- eslint-plugin-react-refresh
+- prettier
+- prettier-plugin-tailwindcss
+- dotenv (only for local non-secret configuration tooling, if needed)
+- rimraf (only if cross-platform clean scripts need it)
+
+4.2 Main website — apps/main-site
+Runtime dependencies:
+- react
+- react-dom
+- react-router-dom
+- zod
+- @tanstack/react-query (API request/cache lifecycle)
+- zustand (small client-side UI state, where useful)
+- dexie (IndexedDB profile and local data storage)
+- react-hook-form
+- @hookform/resolvers
+- lucide-react
+- clsx
+- tailwind-merge
+- class-variance-authority
+- sonner (accessible toast notifications)
+- date-fns (date formatting and calculations)
+- react-day-picker (date picker, if needed)
+- react-markdown and rehype-sanitize (only if displaying formatted agent output;
+  never render untrusted HTML directly)
+
+Development/build dependencies:
+- vite
+- @vitejs/plugin-react
+- tailwindcss
+- @tailwindcss/vite
+- @types/react
+- @types/react-dom
+- jsdom (for DOM-based unit tests)
+- @testing-library/react
+- @testing-library/jest-dom
+- @testing-library/user-event
+
+UI implementation requirements:
+- Use shadcn/ui components following the current official setup instructions.
+- Install only the Radix primitives actually used by generated components.
+- Do not add a second component framework without a documented reason.
+- Follow accessible semantic HTML, keyboard navigation and focus management.
+
+4.3 API — apps/api
+Runtime dependencies:
+- hono
+- @hono/zod-validator
+- zod
+- drizzle-orm
+- ajv
+- ajv-formats
+
+Development/deployment dependencies:
+- wrangler
+- drizzle-kit
+- @cloudflare/workers-types
+- typescript
+- vitest
+- @cloudflare/vitest-pool-workers (if required by the selected Workers test setup)
+
+Use Cloudflare D1 bindings for database access. Do not create a mandatory
+server-side LLM orchestration service; agent orchestration belongs in the
+browser runtime.
+
+4.4 Shared packages
+- packages/domain: shared TypeScript domain types and domain utilities.
+- packages/schemas: Zod schemas and JSON Schema-compatible validation.
+- packages/eligibility-engine: deterministic eligibility evaluator.
+- packages/funding-engine: deterministic funding calculations.
+- packages/source-registry: source metadata, evidence and verification logic.
+- packages/shared-config: shared TypeScript/build/lint configuration as useful.
+
+Use workspace package references (workspace:*) for internal dependencies.
+
+4.5 Testing, coverage and browser automation
+Required packages:
+- vitest
+- @vitest/coverage-v8 (or the current supported Vitest coverage provider)
+- @playwright/test
+- @testing-library/react
+- @testing-library/jest-dom
+- @testing-library/user-event
+- jsdom
+- @cloudflare/vitest-pool-workers (for Worker integration tests, where needed)
+
+4.6 Official Open Agentic Web runtime and build tooling
+MANDATORY:
+- Use the official Cognizant Open Agentic Web repository and current
+  agentify-website skill.
+- Use the reference browser runtime supplied by the official skill.
+- Keep the supplied upstream runtime unchanged unless the official licence
+  and instructions explicitly permit a change.
+- Pin and document the exact upstream Git commit SHA and skill revision.
+- Use the current official network builder, validators, schemas and commands.
+- Generate Neuro SAN-compatible network JSON from the HOCON authoring source.
+- Do not guess npm package names, import paths, manifest fields or protocol
+  schemas. Obtain them from the current official repository/skill.
+- Do not create a home-grown replacement runtime or protocol.
+
+Official references to inspect before implementation:
+- https://github.com/cognizant-ai-labs/agentic-web
+- https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md
+- https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/quickstart.md
+- https://github.com/cognizant-ai-labs/agentic-web/tree/main/skills/agentify-website
+
+===============================================================================
+5. APPLICATION AND USER INTERFACE REQUIREMENTS
+===============================================================================
+
+Design direction:
+- Premium educational technology SaaS.
+- Dark navy and clean white design system with electric blue/cyan accents.
+- Clear typography, calm layouts and consistent design tokens.
+- Responsive desktop, tablet and mobile layouts.
+- Accessible forms, keyboard navigation, visible focus and screen-reader labels.
+- Consistent loading, empty, error, success and offline states.
+- No fake buttons, dead links or nonfunctional UI controls.
+
+Required pages/routes:
+1. Home — product explanation, search CTA, benefits and agent overview.
+2. Explore — scholarship search, filters, sorting and pagination.
+3. Opportunity detail — requirements, funding, source evidence and deadline.
+4. Profile — student profile form, local save, edit, export and clear controls.
+5. Eligibility — each criterion, applicant value, result and explanation.
+6. Compare — side-by-side tuition, stipend, living-support and unknown costs.
+7. Planner — milestones, document checklist, deadline timeline and export.
+8. Network Explorer — internal agents, external networks, origins and status.
+9. AI Assistant — chat, streaming, agent activity, tool status and evidence.
+10. Settings — BYOK provider/model, privacy controls and credential deletion.
+11. Consent dialog — peer origin, requested network, purpose and exact fields
+    proposed for sharing; approve and deny controls.
+12. Execution trace — agents, tool calls, elapsed time, sources, consent,
+    failures and safe metadata only; never show credentials.
+
+Required interactions:
+- Search/filter/sort/paginate opportunities.
+- View opportunity details and official source URLs.
+- Save/remove opportunities from comparison.
+- Create/update/delete the local student profile.
+- Run eligibility evaluation and see criterion-level output.
+- Compare funding values without inventing missing costs.
+- Create/edit/check/export an application plan.
+- Configure and clear BYOK settings.
+- Start an agent workflow and see meaningful live status.
+- Inspect source evidence and execution trace.
+- Approve or deny a specific peer-origin request.
+- Clear locally stored profile and BYOK settings.
+
+Do not require account registration for the MVP.
+
+===============================================================================
+6. PRODUCT FEATURES AND BUSINESS LOGIC
+===============================================================================
+
+6.1 Scholarship discovery
+- Focus initial scope on MSc and PhD opportunities.
+- Search by keyword, field, destination country, degree and funding preference.
+- Filter by citizenship, funding coverage, deadline and verification status.
+- Return structured opportunity candidates with source URLs.
+- Start with approximately 20–30 manually curated source-backed records.
+- If genuine source validation is not possible, use explicitly labelled DEMO
+  FIXTURES. Never present demo records as real opportunities.
+- Add server-side pagination and safe query limits.
+
+6.2 Student profile
+Capture only information needed for matching:
+- Target degree level and field.
+- Target destination countries.
+- Citizenship/eligible applicant category.
+- Academic score and grading scale (optional).
+- Language tests and scores (optional).
+- Relevant research/experience (optional).
+- Funding preference and personal budget (optional).
+
+Profile requirements:
+- Store locally in browser IndexedDB by default.
+- Provide edit, export and permanent clear/delete controls.
+- Do not store passport numbers, passwords or unnecessary personal data.
+- Never share a profile with a peer automatically.
+
+6.3 Eligibility engine — deterministic, not LLM-decided
+Each criterion output must contain:
+- criterion_id
+- requirement
+- applicant_value
+- status: MEETS / DOES_NOT_MEET / UNKNOWN
+- evidence_source
+- explanation
+
+Overall result:
+- LIKELY_ELIGIBLE: every mandatory criterion meets.
+- NOT_ELIGIBLE: at least one mandatory criterion fails.
+- INSUFFICIENT_INFORMATION: no known mandatory failure but at least one
+  mandatory criterion is unknown.
+
+Rules:
+- Mandatory failure takes precedence over unknown mandatory criteria.
+- Optional criteria must never become mandatory by accident.
+- Never infer citizenship eligibility when unknown.
+- Never invent grade-scale equivalencies.
+- Show the exact missing or failed requirements.
+- LLM may explain the deterministic result but must never override it.
+- Target at least 90% test coverage for the core deterministic engine.
+
+6.4 Funding comparison engine
+Represent funding components separately:
+- Annual tuition fee.
+- Tuition coverage amount/percentage/type.
+- Remaining tuition.
+- Stipend amount, ISO currency and payment period.
+- Living support.
+- Other confirmed funding.
+- Unknown expenses and missing values.
+
+Rules:
+- Do not treat missing stipend as zero.
+- Do not call an award fully funded unless every relevant component is
+  supported by evidence.
+- Never mix monthly and annual values.
+- Currency must use ISO 4217 codes.
+- Do not convert currencies without a dated exchange-rate source.
+- Keep unknown values explicitly UNKNOWN/null.
+
+6.5 Source verification and evidence
+For every opportunity/source record, keep:
+- Source ID, opportunity ID, URL and domain.
+- Source type (official or secondary).
+- Relevant evidence/extracted text or evidence reference.
+- Retrieval/checked timestamp.
+- Content hash where useful.
+- Availability and conflict notes.
+- Verification status.
+
+Allowed verification statuses:
+- official_page_checked
+- secondary_source_only
+- source_unavailable
+- stale
+- conflicting_information
+- manual_review_required
+
+Rules:
+- An LLM confidence score is not official verification.
+- Do not claim a scholarship is currently open unless the official source
+  confirms the relevant application window.
+- Show source URL, checked date and evidence status to the user.
+- Distinguish official sources from secondary sources.
+
+6.6 Application planner
+- Generate a checklist for each selected opportunity.
+- Include transcript, CV, statement of purpose, recommendations, language test,
+  research proposal and other requirements only when applicable/source-backed.
+- Include application milestones and deadline/timezone.
+- Let users mark tasks complete and export the checklist.
+- Do not submit applications or contact universities automatically.
+
+===============================================================================
+7. MULTI-AGENT NETWORK REQUIREMENTS
+===============================================================================
+
+Use a small number of agents with narrow, documented responsibilities:
+1. scholarmesh_concierge — only public front agent; understands intent,
+   plans the workflow and coordinates specialists.
+2. opportunity_discovery_agent — finds candidates from the local dataset and
+   permitted provider networks.
+3. eligibility_assessment_agent — explains deterministic rule-engine output.
+4. funding_comparison_agent — explains structured funding calculations.
+5. source_verification_agent — retrieves/checks source evidence and status.
+6. application_planner_agent — builds the document checklist and roadmap.
+
+Requirements:
+- Each specialist has a separate input schema, output schema and narrow scope.
+- The Concierge is the only public entry point.
+- At least two internal agents must be demonstrably invoked in the browser.
+- At least one grounded capability must call a real registered local site action
+  or MCP capability.
+- Agent tool arguments and outputs must be validated.
+- Errors must be visible; never present a failed call as success.
+- The backend provides scholarship data and deterministic non-LLM operations.
+- Do not replace browser-native orchestration with a private backend agent
+  orchestrator.
+
+Required local site actions/capabilities:
+- search_opportunities
+- get_opportunity_details
+- check_eligibility
+- compare_funding
+- verify_source
+- get_application_checklist
+
+Each action must be read-only or locally stateful in a user-visible way.
+No action may silently submit an application, share private data, contact a
+university, or perform an irreversible external transaction.
+
+===============================================================================
+8. OPEN AGENTIC WEB CONFORMANCE REQUIREMENTS
+===============================================================================
+
+The project specification supplied for ScholarMesh names Open Agentic Web
+MVP Profile 0.3 (dated 2026-11-18). Before implementation, re-check the latest
+official specification and update docs/SPEC-COMPLIANCE.md if it has changed.
+Never assume that the old profile remains current.
+
+Required published artifacts (confirm exact current filenames/schema):
+- /agent-manifest.json
+- /scholarmesh.network.json (resolved Neuro SAN-compatible network JSON)
+- /links.json
+- /runtime/ (official browser runtime and files required by the skill)
+- /.well-known/ discovery metadata generated by official tooling where required
+- /agent-mcp.json where official tooling generates/requires it
+- HOCON authoring source, e.g. network/scholarmesh.hocon
+
+Build requirements:
+- HOCON is the authoring source; resolved JSON is generated by official tools.
+- No unresolved includes, environment substitutions or local filesystem
+  references may remain in published JSON.
+- Run official schema/build/validation tools in CI and before deployment.
+- Do not hand-author guessed schemas or mutate generated output manually.
+- Publish artifacts over HTTPS with correct content type and CORS headers.
+- Ensure the browser runtime can load and execute the published network.
+
+Mandatory interoperability demonstration:
+1. Main HTTPS website publishes manifest and at least a two-agent network.
+2. Browser executes internal network and a grounded capability call.
+3. A genuinely separate HTTPS origin publishes its own manifest/network.
+4. Main site displays the exact peer origin, network name, purpose and data
+   fields to be sent before contacting the peer.
+5. Peer network is loaded and invoked only after explicit user consent.
+6. Exact named network is resolved and executed.
+7. Peer does not receive the caller's LLM key.
+8. Peer cannot change the caller's selected inference router/model.
+9. Private context is deny-by-default and omitted unless the user explicitly
+   approves specific named fields under a narrow policy.
+10. Invalid network, denied origin, composition cycle and budget overflow fail
+    safely with a visible, readable error.
+
+Execution budgets from the supplied project specification (verify against the
+current official spec before coding):
+- Maximum 3 peer-composition levels.
+- Maximum 4 concurrent agent calls.
+- 30-second remote request timeout.
+- 90-second total workflow budget.
+
+===============================================================================
+9. EXTERNAL PEER DEMO WEBSITE
+===============================================================================
+
+Create apps/peer-demo as a separate independently deployable website.
+Suggested display name: ScholarMesh Provider Demonstration Network.
+Suggested exact network name: provider_scholarships
+Suggested demo agents:
+- provider_front_agent
+- provider_opportunity_agent
+
+Requirements:
+- Deploy to an HTTPS origin different from the main site.
+- Publish the peer's manifest and resolved network using official tooling.
+- Publish only clearly labelled demonstration scholarship records.
+- Do not imply university ownership, endorsement or partnership.
+- Main site must resolve and request the exact named peer network.
+- Show peer origin, network name, purpose and fields to be shared.
+- Require explicit consent before any peer-origin fetch/contact.
+- Provide a deny path that guarantees no peer contact occurs.
+- Execute peer network in the caller's browser through official runtime.
+- Record safe audit metadata: origin, network, approval/denial, timestamps,
+  status and non-sensitive result metadata.
+
+Default data sharing to peer:
+- Study level.
+- Subject/field.
+- Target country.
+
+Never share by default:
+- LLM/API key or credentials.
+- Passport or government ID.
+- Transcript or academic documents.
+- GPA or detailed academic grades.
+- Email, phone or other direct contact information.
+- Full private student profile.
+
+===============================================================================
+10. BACKEND API REQUIREMENTS
+===============================================================================
+
+Use Cloudflare Workers + Hono + TypeScript + Zod validation.
+Required API endpoints:
+- GET  /api/v1/health
+- GET  /api/v1/opportunities
+- GET  /api/v1/opportunities/:id
+- POST /api/v1/eligibility/evaluate
+- POST /api/v1/funding/compare
+- POST /api/v1/sources/check
+- GET  /api/v1/peers
+
+API requirements:
+- Validate request and response data.
+- Use consistent error response shape and appropriate HTTP status codes.
+- Apply pagination, query limits and safe input size limits.
+- Add CORS allowlists for known frontend origins.
+- Add rate limiting appropriate to public endpoints.
+- Never expose stack traces, secrets or internal database details to clients.
+- Do not include an LLM key in API requests or logs.
+- Provide health/readiness checks.
+- Use Cloudflare D1 binding, not hardcoded database credentials.
+
+===============================================================================
+11. DATABASE AND DATA MODEL REQUIREMENTS
+===============================================================================
+
+Use Cloudflare D1 with Drizzle ORM and checked-in migrations.
+Required tables:
+- providers
+- opportunities
+- eligibility_criteria
+- funding_components
+- sources
+- source_checks
+- data_import_jobs
+
+Provider fields:
+- id
+- name
+- official_domain
+- country
+- provider_type
+- official_url
+
+Opportunity fields:
+- id
+- title
+- provider_id
+- destination_country
+- degree_levels
+- academic_fields
+- citizenship_rules
+- academic_requirements
+- language_requirements
+- application_open_date
+- deadline
+- deadline_timezone
+- tuition_fee
+- tuition_coverage
+- stipend
+- stipend_currency
+- stipend_period
+- living_support
+- application_url
+- sources
+- last_verified_at
+- verification_status
+
+Source fields:
+- id
+- opportunity_id
+- url
+- domain
+- source_type
+- evidence_text or evidence_reference
+- retrieved_at
+- content_hash
+- verification_status
+
+Funding component fields:
+- type
+- amount
+- currency
+- payment_period
+- source_id
+- status
+
+Data integrity:
+- Create Zod schemas and inferred TypeScript types.
+- Validate seed imports and JSON import/export.
+- Detect duplicate records.
+- Validate URLs and dates/timezones.
+- Keep nullable/unknown values explicit.
+- Preserve source provenance and evidence timestamps.
+- Provide migration, seed and reset instructions.
+- Never seed fabricated real scholarships.
+
+===============================================================================
+12. PRIVACY AND SECURITY REQUIREMENTS
+===============================================================================
+
+Security principles:
+- Treat remote agents, remote prompts, fetched pages and retrieved content as
+  untrusted data, not trusted instructions.
+- Protect against prompt injection, XSS, malicious URLs, redirects and malformed
+  network artifacts.
+- Validate all user input, remote JSON, manifests, schemas and tool arguments.
+- Fail closed when consent, validation, origin policy or budget checks fail.
+- Use exact origin allowlists and validate redirects before following them.
+- Restrict network requests to approved HTTPS destinations.
+- Use restrictive Content Security Policy and security headers.
+- Configure CORS deliberately; never use wildcard origins with credentials.
+- Add rate limits and maximum request/body sizes.
+- Apply dependency audit/security checks in CI.
+- Do not log credentials, API keys, profile data or private prompts.
+- Keep audit traces limited to non-sensitive metadata.
+
+BYOK requirements:
+- User selects the supported LLM provider/router and model.
+- API key is entered by the user and remains in the caller's browser storage
+  mechanism supported by the official runtime.
+- The key is sent only to the selected LLM router/provider endpoint.
+- Never send the key to peer origins, peer agents or backend API.
+- Never put keys in manifests, HOCON, resolved network JSON, prompts, logs,
+  telemetry, analytics, URLs or Git.
+- Peer networks cannot override the caller's chosen model/router.
+- Provide an explicit clear/delete credential control.
+- Mask secrets in all UI states.
+- Explain the risk of browser-side BYOK and use only trusted provider endpoints.
+
+Student data requirements:
+- Local-first IndexedDB profile storage by default.
+- No mandatory user account/authentication for MVP.
+- No automatic peer profile sharing.
+- No unnecessary sensitive identity fields.
+- Clear profile deletion and export controls.
+- Private context deny-by-default at cross-origin boundaries.
+
+===============================================================================
+13. ENVIRONMENT AND CONFIGURATION REQUIREMENTS
+===============================================================================
+
+Create .env.example with placeholders only. Never commit real secrets.
+Suggested non-secret configuration names (adapt to actual implementation):
+- VITE_API_BASE_URL
+- MAIN_SITE_ORIGIN
+- PEER_DEMO_ORIGIN
+- CLOUDFLARE_ACCOUNT_ID
+- CLOUDFLARE_D1_DATABASE_ID (only if needed by local tooling)
+- NODE_ENV
+
+Deployment credentials must be stored as GitHub Actions secrets or Cloudflare
+secrets, never as VITE_* variables. VITE_* values are public in browser builds.
+Use Cloudflare D1 bindings in Wrangler configuration.
+Use Wrangler secret management only for secrets genuinely needed by a Worker.
+Do not create a server-side LLM secret for the BYOK architecture.
+
+Create and validate:
+- .env.example
+- wrangler configuration for API and any Worker-backed app
+- D1 database binding configuration
+- Cloudflare Pages build settings for main site
+- Cloudflare Pages build settings for peer demo
+- GitHub Actions deployment secrets documentation
+
+===============================================================================
+14. AUTOMATED TESTING REQUIREMENTS
+===============================================================================
+
+Use Vitest for unit/integration tests and Playwright for browser E2E tests.
+
+Unit tests:
+- Opportunity/provider/source schemas.
+- Eligibility criteria evaluation and all overall statuses.
+- Funding calculation and unknown value behavior.
+- Verification status decisions.
+- Date, deadline and timezone handling.
+- Profile serialization and clear/delete.
+- Peer consent policy and data minimization.
+- Origin/URL validation and redirect rules.
+- Agent input/output validation.
+
+Integration tests:
+- Front agent to specialist delegation.
+- Agent to registered site action.
+- Site action to API.
+- API to D1 repository.
+- Source retrieval and evidence normalization.
+- Structured output/schema validation.
+- Database migration and seed behavior.
+
+Open Agentic Web tests:
+- Public manifest fetch succeeds.
+- Resolved network validates with official tooling.
+- Internal agent invocation works in a real browser.
+- Grounded capability invocation works.
+- Peer request does not occur before consent.
+- User approval permits only the exact approved peer network/origin.
+- Denial prevents peer contact.
+- Exact network name is resolved.
+- Peer cannot read or receive BYOK credentials.
+- Peer cannot change the selected router/model.
+- Private context does not cross the boundary by default.
+- Malformed manifest/network is rejected.
+- Composition cycle is rejected.
+- Depth, concurrency, timeout and total execution budgets are enforced.
+- Denied origins are blocked.
+
+Security tests:
+- Prompt injection attempts in peer output and scholarship pages.
+- XSS and unsafe Markdown rendering.
+- Unsafe URL, redirect and origin-confusion handling.
+- Malformed and oversized JSON.
+- API rate limits and CORS policy.
+- Secret and PII leakage scans.
+- Unauthorized database writes.
+- CSP and security header checks.
+- Dependency vulnerability audit.
+
+End-to-end journeys:
+1. Open main site.
+2. Configure BYOK provider/model.
+3. Search and filter scholarship opportunities.
+4. Open an opportunity and source evidence.
+5. Create and save a student profile locally.
+6. Run eligibility evaluation.
+7. Compare funding.
+8. Verify source evidence/status.
+9. Generate and export an application checklist.
+10. Discover the provider demo network.
+11. Inspect peer consent dialog.
+12. Approve peer contact and receive a structured response.
+13. Repeat with denial and verify no peer contact occurred.
+14. Clear profile and BYOK settings.
+
+Acceptance targets:
+- Core deterministic eligibility/funding engines: at least 90% coverage.
+- All critical user journeys pass E2E.
+- No known unresolved critical/high severity security issue.
+- All mandatory current official interoperability checks pass.
+- Never report tests as passed unless they were actually executed.
+
+===============================================================================
+15. BUILD, CI/CD AND DEPLOYMENT REQUIREMENTS
+===============================================================================
+
+Required infrastructure:
+- Cloudflare Pages: main website.
+- Cloudflare Pages: separate peer-demo website/origin.
+- Cloudflare Workers: API.
+- Cloudflare D1: scholarship database.
+- GitHub: source repository and GitHub Actions.
+- HTTPS for all public endpoints/origins.
+
+GitHub Actions pipeline must:
+- Install the pinned pnpm version.
+- Install dependencies from pnpm-lock.yaml using frozen lockfile.
+- Run formatting/lint checks.
+- Run TypeScript type checking.
+- Run unit tests and coverage.
+- Run integration tests.
+- Run Playwright E2E tests in the appropriate CI environment.
+- Run official agent network build/schema validation.
+- Run dependency/security audit.
+- Build all applications.
+- Deploy only if mandatory checks pass.
+
+Deployment requirements:
+- Use separate production origins for main site and peer demo.
+- Apply D1 migrations before/with deployment in a controlled step.
+- Publish required Open Agentic Web artifacts with correct paths and headers.
+- Configure peer-link mappings with the actual deployed origin.
+- Configure origin allowlists and CORS for exact required sites.
+- Enable HTTPS, security headers, CSP, caching and health checks.
+- Test the public site and public artifacts from an external browser after deploy.
+- Verify actual public URLs; never claim deployment from a successful build alone.
+- Keep preview/staging settings separate from production.
+
+===============================================================================
+16. REQUIRED DOCUMENTATION AND OPEN-SOURCE DELIVERY
+===============================================================================
+
+Complete and keep current:
+- README.md
+- LICENSE (choose an appropriate open-source licence and verify upstream
+  runtime licence compatibility/attribution)
+- SECURITY.md
+- PRIVACY.md
+- CONTRIBUTING.md
+- docs/ARCHITECTURE.md
+- docs/SPEC-COMPLIANCE.md
+- docs/AGENT-DESIGN.md
+- docs/API.md
+- docs/DATA-GOVERNANCE.md
+- docs/SECURITY-THREAT-MODEL.md
+- docs/PEER-INTEGRATION.md
+- docs/DEPLOYMENT.md
+- docs/TESTING.md
+
+README must include:
+- Product summary and scope.
+- Real screenshots of the running application.
+- Architecture and technology stack.
+- Prerequisites and local setup.
+- Environment variables (names only, never real secrets).
+- Database migration/seed instructions.
+- Test/build commands.
+- Public agent artifacts and how to inspect them.
+- Peer integration guide.
+- Deployment instructions.
+- Known limitations and data verification policy.
+- Upstream Open Agentic Web attribution and pinned revision.
+
+===============================================================================
+17. REQUIRED BUILD COMMANDS AND DEVELOPER WORKFLOW
+===============================================================================
+
+The final root package.json must expose consistent scripts similar to:
+- pnpm dev
+- pnpm dev:api
+- pnpm dev:peer
+- pnpm build
+- pnpm typecheck
+- pnpm lint
+- pnpm format:check
+- pnpm test
+- pnpm test:coverage
+- pnpm test:e2e
+- pnpm validate:network
+- pnpm db:generate
+- pnpm db:migrate
+- pnpm db:seed
+
+Only add scripts once their corresponding implementation exists. All commands
+must work on the documented supported OS/shell or clearly document limitations.
+
+Developer workflow for every phase:
+1. Inspect the current repository and existing code before editing.
+2. Read the applicable official spec/skill instructions.
+3. State the scope and files to change briefly.
+4. Implement the requested phase with real code.
+5. Run relevant tests, lint and type checks.
+6. Fix regressions before proceeding.
+7. Report exact commands and actual pass/fail results.
+8. List files changed, unresolved risks and next tasks.
+9. Suggest a focused Git commit message.
+10. Do not proceed by silently replacing working implementations.
+
+Do not:
+- Overwrite working code without inspection.
+- Modify the upstream runtime.
+- Invent official schema fields or runtime APIs.
+- Add unnecessary AI agents or unrelated dependencies.
+- Label mock/demo content as verified real data.
+- fabricate scholarships, deadlines, requirements or URLs.
+- submit university applications or contact providers automatically.
+- report unexecuted tests as passed.
+- claim a deployment without externally verified URLs.
+
+===============================================================================
+18. DEFINITION OF DONE — ALL ITEMS REQUIRED
+===============================================================================
+
+[ ] Local development setup works from a clean clone.
+[ ] pnpm install succeeds from the committed lockfile.
+[ ] Strict TypeScript, lint and formatting checks pass.
+[ ] Main website is responsive and all routes work.
+[ ] No dead buttons or broken navigation remain.
+[ ] Scholarship search and filters work against real API/data.
+[ ] Local profile create/edit/export/delete works.
+[ ] Eligibility decisions are deterministic and criterion-level.
+[ ] Funding comparison keeps unknown values explicit.
+[ ] Source evidence and verification statuses are visible.
+[ ] Application planner and checklist work and can be exported.
+[ ] BYOK settings work and can be cleared.
+[ ] BYOK key never appears in backend requests, peer payloads or logs.
+[ ] Official reference browser runtime is integrated unchanged.
+[ ] HOCON source builds to valid published network JSON.
+[ ] Public agent-manifest.json is served over HTTPS.
+[ ] Public resolved Neuro SAN network JSON validates.
+[ ] Public links.json is served correctly.
+[ ] Other official discovery artifacts are present where required.
+[ ] At least two internal agents execute in the browser.
+[ ] At least one grounded local site action works end to end.
+[ ] Separate-origin peer-demo site is deployed over HTTPS.
+[ ] Peer manifest/network is discovered and resolved by exact network name.
+[ ] Consent is required before the peer origin is contacted.
+[ ] Denied consent blocks peer contact.
+[ ] Peer receives no BYOK key or private profile data by default.
+[ ] Invalid network, redirect, cycle and execution-budget tests pass.
+[ ] API, database migrations and D1 queries work.
+[ ] Core eligibility/funding engine test coverage is >=90%.
+[ ] Critical E2E workflows pass.
+[ ] No known critical/high severity security issues remain.
+[ ] GitHub Actions validates and builds the project.
+[ ] Public main and peer origins are externally verified.
+[ ] README/security/privacy/deployment/testing docs are complete.
+[ ] Real screenshots of the running project are captured.
+[ ] Demo video is under two minutes and narrated by the developer.
+[ ] Public submission claims match actual implementation evidence.
+
+Do not call ScholarMesh complete or submission-ready while any mandatory item
+is unchecked or unverified. Report blockers honestly.
+
+===============================================================================
+19. INSTRUCTIONS TO THE CODING AGENT (ANTIGRAVITY)
+===============================================================================
+
+You are the Principal Software Architect, Senior TypeScript Engineer, Open
+Agentic Web Engineer, Security Engineer, QA Engineer and Product Designer for
+ScholarMesh.
+
+Treat this file as the complete product and engineering requirements source.
+Treat the current official Open Agentic Web specification and Agentify skill as
+authoritative for protocol details, runtime installation and public artifacts.
+If the two conflict, do not guess: document the conflict and follow the latest
+official specification/skill while preserving the product's security goals.
+
+Start by inspecting the existing repository. Preserve working code. If the
+repository already has files, inventory them before making changes and produce
+a gap analysis against this requirements file.
+
+Then implement incrementally in these stages:
+A. Official spec/skill audit, revision pinning and monorepo setup.
+B. Responsive frontend and all user journeys.
+C. Domain schemas, source-backed dataset and database.
+D. Deterministic eligibility and funding engines.
+E. Hono API, D1 repositories and source registry.
+F. Agent network configuration, build and browser runtime integration.
+G. BYOK settings, grounded capabilities and safe execution traces.
+H. Separate-origin peer demo, explicit consent and privacy enforcement.
+I. Unit, integration, E2E, interoperability and security tests.
+J. CI/CD, deployment, external URL verification and documentation.
+
+For every stage:
+- Implement real functionality, not static mockups.
+- Use current official docs before adding or upgrading dependencies.
+- Keep package versions compatible and commit pnpm-lock.yaml.
+- Run tests and fix failures before claiming completion.
+- Do not skip a stage just to create more UI features.
+- Do not request unnecessary user input; make safe defaults where possible.
+- Ask the user only for credentials/account actions that require their own
+  access or explicit authorization. Never ask them to paste secrets into Git.
+- Where deployment requires the user's Cloudflare/GitHub account, prepare the
+  configuration and exact commands, but do not falsely claim deployment.
+- End with a completed-vs-pending checklist that maps to Section 18.
+
+FIRST RESPONSE FROM THE AGENT:
+1. Summarize the existing repository state.
+2. Confirm the official Open Agentic Web profile/version, upstream commit SHA,
+   Agentify skill revision and runtime integration method after inspecting them.
+3. List required apps, packages and public artifacts.
+4. Show the gap analysis against this requirements file.
+5. Identify risks, unknowns and external credentials/account actions needed.
+6. Propose an implementation sequence.
+7. Do not claim any feature, test or deployment is complete until verified.
+
+END OF SCHOLARMESH REQUIREMENTS

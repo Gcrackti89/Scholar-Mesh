@@ -1,0 +1,18 @@
+.agentic-web-reference/
+.claude/
+apps/main-site/public/runtime/
+apps/peer-demo/public/runtime/
+apps/main-site/public/*.network.json
+apps/peer-demo/public/*.network.json
+apps/main-site/public/agent-mcp.json
+apps/peer-demo/public/agent-mcp.json
+apps/main-site/public/.well-known/
+apps/peer-demo/public/.well-known/
+apps/main-site/public/bridge/
+apps/peer-demo/public/bridge/
+apps/main-site/dist/
+apps/peer-demo/dist/
+node_modules/
+pnpm-lock.yaml
+requirements (1).txt
+SCHOLARMESH_COMPLETE_SPEC_AND_ANTIGRAVITY_PROMPT.txt

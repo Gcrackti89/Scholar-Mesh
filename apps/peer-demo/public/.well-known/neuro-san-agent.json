@@ -1,0 +1,7 @@
+{
+  "protocol": "neuro-san-agent-mcp/v1",
+  "network": "provider_scholarships",
+  "front_man": "provider_front_agent",
+  "available": false,
+  "reason": "Static local demonstration; no MCP server is configured."
+}

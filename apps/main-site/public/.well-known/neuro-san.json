@@ -1,0 +1,18 @@
+{
+  "protocol": "neuro-san-link/v1",
+  "exports": [
+    {
+      "network": "scholarmesh",
+      "front_man": "scholarmesh_concierge",
+      "aliases": [
+        "scholarmesh",
+        "scholarmesh_concierge"
+      ],
+      "url": "scholarmesh"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
