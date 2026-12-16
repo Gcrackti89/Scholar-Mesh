@@ -1,0 +1,71 @@
+{
+  "brand": "ScholarMesh Assistant",
+  "networks": [
+    {
+      "name": "scholarmesh",
+      "front_man": "scholarmesh_concierge",
+      "hocon": "./scholarmesh.network.json",
+      "description": "A browser-native guide to clearly labelled education funding demo data, deterministic eligibility and source evidence.",
+      "tags": ["education", "scholarships", "demo-data"],
+      "sample_queries": [
+        "Find demo opportunities for an AI master's in Finland.",
+        "Check this demo record against my saved profile.",
+        "Compare what is known about tuition and stipend support.",
+        "Is this a real scholarship with a verified deadline?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": ["http://localhost:4174"],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "The only configured peer is the local provider demonstration network. Replace the exact origin before any hosted interoperability test."
+  },
+  "agent_mcp": {
+    "protocol": "neuro-san-agent-mcp/v1",
+    "network": "scholarmesh",
+    "front_man": "scholarmesh_concierge",
+    "available": false,
+    "reason": "Static browser application; no public MCP facade is configured."
+  },
+  "theme": { "primary": "#254b9a" },
+  "linking": {
+    "protocol": "neuro-san-link/v1",
+    "exports": [
+      {
+        "network": "scholarmesh",
+        "front_man": "scholarmesh_concierge",
+        "aliases": ["scholarmesh", "scholarmesh_concierge"],
+        "url": "scholarmesh"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "search_opportunities",
+      "get_opportunity_details",
+      "check_eligibility",
+      "compare_funding",
+      "verify_source",
+      "get_application_checklist"
+    ]
+  }
+}

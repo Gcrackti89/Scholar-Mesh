@@ -1,0 +1,7 @@
+{
+  "protocol": "neuro-san-agent-mcp/v1",
+  "network": "scholarmesh",
+  "front_man": "scholarmesh_concierge",
+  "available": false,
+  "reason": "Static browser application; no public MCP facade is configured."
+}
