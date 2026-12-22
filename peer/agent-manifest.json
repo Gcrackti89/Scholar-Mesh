@@ -1,0 +1,63 @@
+{
+  "brand": "ScholarMesh Provider Demonstration Network",
+  "networks": [
+    {
+      "name": "provider_scholarships",
+      "front_man": "provider_front_agent",
+      "hocon": "./provider_scholarships.network.json",
+      "description": "A separate peer network that answers from clearly labelled fictional demo opportunity examples.",
+      "tags": ["scholarmesh-demo", "fictional-data"],
+      "sample_queries": [
+        "Show the fictional provider demo examples.",
+        "Find a sample record related to AI.",
+        "Are these real awards or deadlines?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "The local peer offers its public demo catalogue only."
+  },
+  "agent_mcp": {
+    "protocol": "neuro-san-agent-mcp/v1",
+    "network": "provider_scholarships",
+    "front_man": "provider_front_agent",
+    "available": false,
+    "reason": "Static local demonstration; no MCP server is configured."
+  },
+  "theme": { "primary": "#356df3" },
+  "linking": {
+    "protocol": "neuro-san-link/v1",
+    "exports": [
+      {
+        "network": "provider_scholarships",
+        "front_man": "provider_front_agent",
+        "aliases": ["provider_scholarships", "provider_front_agent"],
+        "url": "provider_scholarships"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["search_demo_opportunities"]
+  }
+}
