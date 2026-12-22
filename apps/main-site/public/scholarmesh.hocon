@@ -12,7 +12,7 @@
   "max_steps": 12,
   "cruse": { "version": 1 },
   "link_labels": {
-    "http://localhost:4174/provider_scholarships.network.json": "ScholarMesh Provider Demonstration Network"
+    "https://gcrackti89.github.io/Scholar-Mesh/peer/provider_scholarships.network.json": "ScholarMesh Provider Demonstration Network"
   },
   "commondefs": {
     "replacement_strings": {
@@ -64,7 +64,7 @@ How to work:
         "funding_comparison_agent",
         "source_verification_agent",
         "application_planner_agent",
-        "http://localhost:4174/provider_scholarships.network.json"
+        "https://gcrackti89.github.io/Scholar-Mesh/peer/provider_scholarships.network.json"
       ]
     },
     {

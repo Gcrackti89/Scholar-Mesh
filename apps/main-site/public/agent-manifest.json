@@ -20,7 +20,7 @@
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
-  "allowed_peers": ["http://localhost:4174"],
+  "allowed_peers": ["https://gcrackti89.github.io"],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],

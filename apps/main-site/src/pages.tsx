@@ -1369,7 +1369,7 @@ function Network() {
             <span className="tag tag-demo">INDEPENDENT DEMO NETWORK</span>
             <h2>Provider scholarships</h2>
             <p>
-              Local peer origin: <code>http://localhost:4174</code> · network{" "}
+              Local peer origin: <code>https://gcrackti89.github.io/Scholar-Mesh/peer</code> · network{" "}
               <code>provider_scholarships</code>
             </p>
           </div>
@@ -1465,7 +1465,7 @@ function Network() {
             <div className="eyebrow">CROSS-ORIGIN REQUEST</div>
             <h2 id="peer-consent-heading">Allow this specific peer network?</h2>
             <p className="consent-host">
-              Exact origin <code>http://localhost:4174</code>
+              Exact origin <code>https://gcrackti89.github.io/Scholar-Mesh/peer</code>
             </p>
             <dl>
               <div>
