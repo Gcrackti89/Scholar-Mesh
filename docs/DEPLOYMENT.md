@@ -1,8 +1,11 @@
 # Deployment status and instructions
 
-No application has been deployed. No DNS, Cloudflare account, credentials,
-production origins, hosting target or CI deployment secrets have been
-configured. Do not interpret a local build as deployment success.
+The static main site is deployed on GitHub Pages since Dec 22, 2026:
+https://gcrackti89.github.io/Scholar-Mesh/ (built output on the `gh-pages`
+branch; peer URLs point at the live origin). The API, DNS, Cloudflare
+account, credentials, production origins and CI deployment secrets have not
+been configured. Do not interpret a local build as deployment success for
+those parts.
 
 For a future deployment:
 
