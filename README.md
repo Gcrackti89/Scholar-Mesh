@@ -1,5 +1,11 @@
 # ScholarMesh
 
+[![CI](https://github.com/Gcrackti89/Scholar-Mesh/actions/workflows/ci.yml/badge.svg)](https://github.com/Gcrackti89/Scholar-Mesh/actions/workflows/ci.yml)
+
+**Live demo:** https://gcrackti89.github.io/Scholar-Mesh/
+**Peer network demo:** https://gcrackti89.github.io/Scholar-Mesh/peer/
+**Agent manifest:** https://gcrackti89.github.io/Scholar-Mesh/agent-manifest.json
+
 ScholarMesh is a local-first, browser-native workspace for exploring education
 opportunities with transparent evidence. This implementation is a working
 prototype: the catalogue contains **fictional demo fixtures only**, not real
