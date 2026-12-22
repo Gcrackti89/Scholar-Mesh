@@ -18,7 +18,7 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "validate:network": "node -e \"const fs=require('fs');const p='.agentic-web-reference/skills/agentify-website/scripts/build_network.mjs';if(!fs.existsSync(p)){console.log('validate:network skipped: reference submodule not checked out ('+p+' missing)');process.exit(0)}\" && node .agentic-web-reference/skills/agentify-website/scripts/build_network.mjs apps/main-site/public/scholarmesh.hocon --manifest apps/main-site/public/agent-manifest.json --check && node .agentic-web-reference/skills/agentify-website/scripts/build_network.mjs apps/peer-demo/public/provider_scholarships.hocon --manifest apps/peer-demo/public/agent-manifest.json --check",
+    "validate:network": "node -e \"const fs=require('fs'),{execSync}=require('child_process');const p='.agentic-web-reference/skills/agentify-website/scripts/build_network.mjs';if(!fs.existsSync(p)){console.log('validate:network skipped: reference submodule not checked out ('+p+' missing)');process.exit(0)}execSync('node '+p+' apps/main-site/public/scholarmesh.hocon --manifest apps/main-site/public/agent-manifest.json --check',{stdio:'inherit'});execSync('node '+p+' apps/peer-demo/public/provider_scholarships.hocon --manifest apps/peer-demo/public/agent-manifest.json --check',{stdio:'inherit'})\"",
     "db:generate": "drizzle-kit generate --config apps/api/drizzle.config.ts",
     "db:migrate": "wrangler d1 migrations apply scholarmesh --local --config apps/api/wrangler.toml",
     "db:seed": "wrangler d1 execute scholarmesh --local --file apps/api/migrations/0001_seed.sql --config apps/api/wrangler.toml"
