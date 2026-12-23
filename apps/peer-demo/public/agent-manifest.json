@@ -23,14 +23,14 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "The local peer offers its public demo catalogue only."
+    "note": "This hosted peer offers its public fictional demo catalogue only."
   },
   "agent_mcp": {
     "protocol": "neuro-san-agent-mcp/v1",
     "network": "provider_scholarships",
     "front_man": "provider_front_agent",
     "available": false,
-    "reason": "Static local demonstration; no MCP server is configured."
+    "reason": "Static hosted demonstration; no MCP server is configured."
   },
   "theme": { "primary": "#356df3" },
   "linking": {

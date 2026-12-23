@@ -24,7 +24,7 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "The only configured peer is the local provider demonstration network. Replace the exact origin before any hosted interoperability test."
+    "note": "The only configured peer is the hosted provider demonstration network at https://gcrackti89.github.io/Scholar-Mesh/peer/ (same origin, fictional demo data)."
   },
   "agent_mcp": {
     "protocol": "neuro-san-agent-mcp/v1",
