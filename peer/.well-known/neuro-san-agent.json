@@ -3,5 +3,5 @@
   "network": "provider_scholarships",
   "front_man": "provider_front_agent",
   "available": false,
-  "reason": "Static local demonstration; no MCP server is configured."
+  "reason": "Static hosted demonstration; no MCP server is configured."
 }
